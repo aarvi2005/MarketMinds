@@ -1,0 +1,661 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap');
+
+/* ==================== GROWTH ENGINE WRAPPER ==================== */
+.growth-engine {
+    min-height: 100vh;
+    padding: 40px 20px;
+    position: relative;
+    font-family: 'Inter', sans-serif;
+}
+
+.growth-engine.dark-mode {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    color: #e2e8f0;
+}
+
+.growth-engine.light-mode {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    color: #1e293b;
+}
+
+/* Back Button */
+.back-button {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: none;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: #3b82f6;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.back-button:hover {
+    background: rgba(59, 130, 246, 0.2);
+    transform: translateX(-5px);
+}
+
+/* ==================== HEADER ==================== */
+.engine-header {
+    text-align: center;
+    margin-bottom: 50px;
+    margin-top: 60px;
+}
+
+.engine-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 1px;
+}
+
+.engine-subtitle {
+    font-size: clamp(14px, 2vw, 16px);
+    opacity: 0.7;
+    font-weight: 500;
+}
+
+/* ==================== GRID LAYOUT ==================== */
+.engine-grid {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 30px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* ==================== LEFT COLUMN: CONTROLS ==================== */
+.controls-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.control-section {
+    padding: 30px;
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.dark-mode .control-section {
+    background: rgba(30, 41, 59, 0.6);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.light-mode .control-section {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #3b82f6;
+}
+
+/* Control Group */
+.control-group {
+    margin-bottom: 30px;
+}
+
+.control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dark-mode .control-label {
+    color: #cbd5e1;
+}
+
+.light-mode .control-label {
+    color: #475569;
+}
+
+.control-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #3b82f6;
+}
+
+/* Range Slider */
+.range-slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 10px;
+    outline: none;
+    -webkit-appearance: none;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.dark-mode .range-slider {
+    background: linear-gradient(to right, #1e293b 0%, #3b82f6 100%);
+}
+
+.light-mode .range-slider {
+    background: linear-gradient(to right, #e2e8f0 0%, #3b82f6 100%);
+}
+
+.range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+    transition: all 0.3s ease;
+}
+
+.range-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.8);
+}
+
+.range-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+/* Growth Slider (Green) */
+.growth-slider {
+    background: linear-gradient(to right, #1e293b 0%, #10b981 100%) !important;
+}
+
+.growth-slider::-webkit-slider-thumb {
+    background: #10b981 !important;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5) !important;
+}
+
+/* Retention Slider (Purple) */
+.retention-slider {
+    background: linear-gradient(to right, #1e293b 0%, #8b5cf6 100%) !important;
+}
+
+.retention-slider::-webkit-slider-thumb {
+    background: #8b5cf6 !important;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.5) !important;
+}
+
+/* Number Input */
+.number-input {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.dark-mode .number-input {
+    background: rgba(15, 23, 42, 0.6);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: #e2e8f0;
+}
+
+.light-mode .number-input {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: #1e293b;
+}
+
+.number-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Toggle Switch */
+.toggle-container {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.toggle-checkbox {
+    display: none;
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.toggle-slider {
+    position: relative;
+    width: 50px;
+    height: 26px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.dark-mode .toggle-slider {
+    background: #1e293b;
+}
+
+.light-mode .toggle-slider {
+    background: #cbd5e1;
+}
+
+.toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    background: #64748b;
+    transition: all 0.3s ease;
+}
+
+.toggle-checkbox:checked + .toggle-label .toggle-slider {
+    background: #10b981;
+}
+
+.toggle-checkbox:checked + .toggle-label .toggle-slider::before {
+    transform: translateX(24px);
+    background: white;
+}
+
+.toggle-text {
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* ==================== RIGHT COLUMN: INSIGHTS ==================== */
+.insights-column {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Chart Container */
+.chart-container {
+    padding: 30px;
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.dark-mode .chart-container {
+    background: rgba(30, 41, 59, 0.6);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.light-mode .chart-container {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.chart-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #3b82f6;
+}
+
+.chart-wrapper {
+    height: 350px;
+    position: relative;
+}
+
+/* Milestones Grid */
+.milestones-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.milestone-card {
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    border: 1px solid;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.dark-mode .milestone-card {
+    background: rgba(30, 41, 59, 0.6);
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+.light-mode .milestone-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+.milestone-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(59, 130, 246, 0.2);
+}
+
+.milestone-card.break-even {
+    border-color: rgba(251, 191, 36, 0.4);
+}
+
+.milestone-card.annual {
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+.milestone-card.efficiency {
+    border-color: rgba(139, 92, 246, 0.4);
+}
+
+.milestone-card.efficiency.excellent {
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+.milestone-card.efficiency.good {
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+.milestone-card.efficiency.poor {
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+.milestone-icon {
+    font-size: 36px;
+    line-height: 1;
+}
+
+.milestone-content {
+    flex: 1;
+}
+
+.milestone-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    opacity: 0.7;
+}
+
+.milestone-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.milestone-card.efficiency.excellent .milestone-value {
+    background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.milestone-card.efficiency.poor .milestone-value {
+    background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.milestone-desc {
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+/* Scenario Summary */
+.scenario-summary {
+    padding: 30px;
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.dark-mode .scenario-summary {
+    background: rgba(30, 41, 59, 0.6);
+}
+
+.light-mode .scenario-summary {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.summary-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #3b82f6;
+}
+
+.scenario-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.scenario-item {
+    display: grid;
+    grid-template-columns: 140px 1fr 120px;
+    gap: 15px;
+    align-items: center;
+}
+
+.scenario-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.scenario-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.scenario-dot.conservative {
+    background: #fbbf24;
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+}
+
+.scenario-dot.expected {
+    background: #3b82f6;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.scenario-dot.aggressive {
+    background: #10b981;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.scenario-bar {
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.dark-mode .scenario-bar {
+    background: rgba(15, 23, 42, 0.6);
+}
+
+.light-mode .scenario-bar {
+    background: rgba(226, 232, 240, 0.6);
+}
+
+.scenario-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.scenario-fill.conservative {
+    background: linear-gradient(90deg, #fbbf24, #f59e0b);
+}
+
+.scenario-fill.expected {
+    background: linear-gradient(90deg, #3b82f6, #2563eb);
+}
+
+.scenario-fill.aggressive {
+    background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.scenario-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 1400px) {
+    .engine-grid {
+        grid-template-columns: 350px 1fr;
+    }
+}
+
+@media (max-width: 1200px) {
+    .engine-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .milestones-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .growth-engine {
+        padding: 20px 15px;
+    }
+
+    .back-button {
+        top: 20px;
+        left: 20px;
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+
+    .engine-header {
+        margin-top: 70px;
+        margin-bottom: 30px;
+    }
+
+    .engine-title {
+        font-size: 28px;
+    }
+
+    .control-section,
+    .chart-container,
+    .scenario-summary {
+        padding: 20px;
+    }
+
+    .milestones-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .scenario-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .scenario-value {
+        text-align: left;
+    }
+
+    .chart-wrapper {
+        height: 250px;
+    }
+}
+/* Container for the buttons */
+.export-section {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    justify-content: center; /* Adjust based on your layout preference */
+}
+
+/* Base style for both buttons */
+.export-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font-family: 'Inter', sans-serif; /* Ensure this matches your UI font */
+    font-size: 13px;
+    font-weight: 500;
+    color: #1e293b; /* Dark text for light mode */
+    background: rgba(255, 255, 255, 0.7); /* Translucent glass effect */
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 4px; /* Matches the slight curve in your UI */
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Dark mode adjustment if isDark is true */
+.dark-mode .export-btn {
+    background: rgba(30, 41, 59, 0.7);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hover effects */
+.export-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .export-btn:hover {
+    background: rgba(51, 65, 85, 0.9);
+}
+
+/* Active/Click state */
+.export-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Specific styling for the Snapshot button if you want it to look slightly different */
+.snapshot-btn {
+    background: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+}

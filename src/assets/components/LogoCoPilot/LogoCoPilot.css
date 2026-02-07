@@ -1,0 +1,910 @@
+/* Logo Co-Pilot Styles - Light & Dark Theme Support */
+
+/* ============================================
+   ROOT VARIABLES
+   ============================================ */
+:root {
+    /* Light Theme Colors */
+    --light-bg-primary: #F5F3FF;
+    --light-bg-secondary: #FFFFFF;
+    --light-bg-tertiary: #FAF9FE;
+    --light-text-primary: #1F2937;
+    --light-text-secondary: #6B7280;
+    --light-text-muted: #9CA3AF;
+    --light-border: #E5E7EB;
+    --light-shadow: rgba(0, 0, 0, 0.1);
+    
+    /* Dark Theme Colors */
+    --dark-bg-primary: #1F2937;
+    --dark-bg-secondary: #374151;
+    --dark-bg-tertiary: #4B5563;
+    --dark-text-primary: #F9FAFB;
+    --dark-text-secondary: #D1D5DB;
+    --dark-text-muted: #9CA3AF;
+    --dark-border: #4B5563;
+    --dark-shadow: rgba(0, 0, 0, 0.3);
+    
+    /* Accent Colors (consistent across themes) */
+    --accent-primary: #667EEA;
+    --accent-secondary: #764BA2;
+    --accent-success: #10B981;
+    --accent-danger: #EF4444;
+    --accent-warning: #F59E0B;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+    --gradient-hover: linear-gradient(135deg, #5568D3 0%, #663B8E 100%);
+    
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-full: 9999px;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+}
+
+/* ============================================
+   BASE CONTAINER & THEME SWITCHING
+   ============================================ */
+.logo-copilot-container {
+    min-height: 100vh;
+    padding: 2rem;
+    transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* Light Theme */
+.logo-copilot-container.light-theme {
+    background: linear-gradient(to bottom right, var(--light-bg-primary), var(--light-bg-tertiary));
+    color: var(--light-text-primary);
+}
+
+/* Dark Theme */
+.logo-copilot-container.dark-theme {
+    background: linear-gradient(to bottom right, var(--dark-bg-primary), #111827);
+    color: var(--dark-text-primary);
+}
+
+/* ============================================
+   HEADER SECTION
+   ============================================ */
+.copilot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-full);
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.light-theme .back-button {
+    background: var(--light-bg-secondary);
+    color: var(--light-text-primary);
+    box-shadow: 0 2px 8px var(--light-shadow);
+}
+
+.light-theme .back-button:hover {
+    background: #F3F4F6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--light-shadow);
+}
+
+.dark-theme .back-button {
+    background: var(--dark-bg-secondary);
+    color: var(--dark-text-primary);
+    box-shadow: 0 2px 8px var(--dark-shadow);
+}
+
+.dark-theme .back-button:hover {
+    background: var(--dark-bg-tertiary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--dark-shadow);
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-full);
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.theme-toggle:hover {
+    background: var(--gradient-hover);
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero-section {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 3rem;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.light-theme .hero-badge {
+    background: rgba(102, 126, 234, 0.1);
+    color: var(--accent-primary);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.dark-theme .hero-badge {
+    background: rgba(102, 126, 234, 0.2);
+    color: #A5B4FC;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.125rem;
+    opacity: 0.8;
+}
+
+.light-theme .hero-subtitle {
+    color: var(--light-text-secondary);
+}
+
+.dark-theme .hero-subtitle {
+    color: var(--dark-text-secondary);
+}
+
+/* ============================================
+   FORM CONTAINER
+   ============================================ */
+.form-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-normal);
+}
+
+.light-theme .form-container {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 24px var(--light-shadow);
+    border: 1px solid var(--light-border);
+}
+
+.dark-theme .form-container {
+    background: rgba(55, 65, 81, 0.5);
+    box-shadow: 0 4px 24px var(--dark-shadow);
+    border: 1px solid var(--dark-border);
+}
+
+.copilot-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ============================================
+   FORM GROUPS & INPUTS
+   ============================================ */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.form-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.light-theme .form-label {
+    color: var(--light-text-primary);
+}
+
+.dark-theme .form-label {
+    color: var(--dark-text-primary);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-md);
+    border: 2px solid transparent;
+    font-size: 0.95rem;
+    transition: all var(--transition-normal);
+}
+
+.light-theme .form-input,
+.light-theme .form-select,
+.light-theme .form-textarea {
+    background: var(--light-bg-secondary);
+    color: var(--light-text-primary);
+    border-color: var(--light-border);
+}
+
+.light-theme .form-input:focus,
+.light-theme .form-select:focus,
+.light-theme .form-textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.dark-theme .form-input,
+.dark-theme .form-select,
+.dark-theme .form-textarea {
+    background: var(--dark-bg-secondary);
+    color: var(--dark-text-primary);
+    border-color: var(--dark-border);
+}
+
+.dark-theme .form-input:focus,
+.dark-theme .form-select:focus,
+.dark-theme .form-textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    opacity: 0.6;
+}
+
+.light-theme .form-input::placeholder,
+.light-theme .form-textarea::placeholder {
+    color: var(--light-text-muted);
+}
+
+.dark-theme .form-input::placeholder,
+.dark-theme .form-textarea::placeholder {
+    color: var(--dark-text-muted);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+}
+
+.form-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+}
+
+/* ============================================
+   VOICE BUTTON
+   ============================================ */
+.voice-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    border: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.light-theme .voice-button {
+    background: var(--light-bg-tertiary);
+    color: var(--accent-primary);
+}
+
+.light-theme .voice-button:hover {
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.dark-theme .voice-button {
+    background: var(--dark-bg-tertiary);
+    color: #A5B4FC;
+}
+
+.dark-theme .voice-button:hover {
+    background: rgba(102, 126, 234, 0.2);
+}
+
+.voice-button.listening {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: var(--accent-danger) !important;
+    animation: pulse 1.5s infinite;
+}
+
+.voice-button.large {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* ============================================
+   THEME GRID
+   ============================================ */
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.theme-card {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-align: center;
+}
+
+.light-theme .theme-card {
+    background: var(--light-bg-secondary);
+    border-color: var(--light-border);
+}
+
+.light-theme .theme-card:hover {
+    border-color: var(--accent-primary);
+    box-shadow: 0 4px 12px var(--light-shadow);
+    transform: translateY(-2px);
+}
+
+.light-theme .theme-card.selected {
+    border-color: var(--accent-primary);
+    background: rgba(102, 126, 234, 0.05);
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.2);
+}
+
+.dark-theme .theme-card {
+    background: var(--dark-bg-secondary);
+    border-color: var(--dark-border);
+}
+
+.dark-theme .theme-card:hover {
+    border-color: var(--accent-primary);
+    box-shadow: 0 4px 12px var(--dark-shadow);
+    transform: translateY(-2px);
+}
+
+.dark-theme .theme-card.selected {
+    border-color: var(--accent-primary);
+    background: rgba(102, 126, 234, 0.15);
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+}
+
+.theme-colors {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.theme-color-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.theme-card h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.theme-card p {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* ============================================
+   COLOR SELECTION
+   ============================================ */
+.color-selection-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.color-picker-input {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+}
+
+.color-palette {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.color-swatch {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-md);
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.color-swatch:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.color-swatch.selected {
+    border-color: white;
+    box-shadow: 0 0 0 3px var(--accent-primary);
+}
+
+.color-display {
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.light-theme .color-display {
+    background: var(--light-bg-tertiary);
+    color: var(--light-text-primary);
+}
+
+.dark-theme .color-display {
+    background: var(--dark-bg-secondary);
+    color: var(--dark-text-primary);
+}
+
+/* ============================================
+   GENERATE BUTTON
+   ============================================ */
+.generate-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    border-radius: var(--radius-md);
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    background: var(--gradient-primary);
+    margin-top: 1rem;
+}
+
+.generate-button:hover:not(:disabled) {
+    background: var(--gradient-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+}
+
+.generate-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.generate-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ============================================
+   VISUALS SECTION (NEW LOGO GRID)
+   ============================================ */
+.visuals-section {
+    max-width: 1200px;
+    margin: 3rem auto;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-subtitle {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin-bottom: 2rem;
+}
+
+.light-theme .section-subtitle { color: var(--light-text-secondary); }
+.dark-theme .section-subtitle { color: var(--dark-text-secondary); }
+
+.logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 1rem;
+}
+
+.logo-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+}
+
+.light-theme .logo-card {
+    background: white;
+    box-shadow: 0 4px 20px var(--light-shadow);
+    border: 1px solid var(--light-border);
+}
+
+.dark-theme .logo-card {
+    background: var(--dark-bg-secondary);
+    box-shadow: 0 4px 20px var(--dark-shadow);
+    border: 1px solid var(--dark-border);
+}
+
+.logo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.25);
+}
+
+.logo-preview-area {
+    width: 100%;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff; /* Typically logos are previewed on white/transparent */
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding: 1rem;
+}
+
+/* SVG Rendering */
+.logo-svg {
+    width: 100%;
+    height: 100%;
+    max-width: 250px;
+}
+
+.logo-card-footer {
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.download-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    background: rgba(102, 126, 234, 0.1);
+    color: var(--accent-primary);
+}
+
+.download-icon-btn:hover {
+    background: var(--accent-primary);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* ============================================
+   PROMPT SECTION
+   ============================================ */
+.prompt-section {
+    max-width: 1000px;
+    margin: 3rem auto 0;
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(10px);
+}
+
+.light-theme .prompt-section {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 24px var(--light-shadow);
+    border: 1px solid var(--light-border);
+}
+
+.dark-theme .prompt-section {
+    background: rgba(55, 65, 81, 0.5);
+    box-shadow: 0 4px 24px var(--dark-shadow);
+    border: 1px solid var(--dark-border);
+}
+
+.prompt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.prompt-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.prompt-subtitle {
+    font-size: 0.95rem;
+    opacity: 0.7;
+}
+
+.prompt-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.action-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-md);
+    border: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.light-theme .action-button {
+    background: var(--light-bg-tertiary);
+    color: var(--light-text-primary);
+}
+
+.light-theme .action-button:hover {
+    background: rgba(102, 126, 234, 0.1);
+    color: var(--accent-primary);
+}
+
+.dark-theme .action-button {
+    background: var(--dark-bg-secondary);
+    color: var(--dark-text-primary);
+}
+
+.dark-theme .action-button:hover {
+    background: var(--dark-bg-tertiary);
+    color: #A5B4FC;
+}
+
+/* ============================================
+   PROMPT DISPLAY & EDITOR
+   ============================================ */
+.prompt-display {
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.light-theme .prompt-display {
+    background: var(--light-bg-tertiary);
+    color: var(--light-text-primary);
+}
+
+.dark-theme .prompt-display {
+    background: var(--dark-bg-secondary);
+    color: var(--dark-text-primary);
+}
+
+.prompt-display pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 0;
+}
+
+.prompt-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.editor-toolbar {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.prompt-textarea {
+    width: 100%;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 2px solid transparent;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    resize: vertical;
+    min-height: 500px;
+}
+
+.light-theme .prompt-textarea {
+    background: var(--light-bg-tertiary);
+    color: var(--light-text-primary);
+    border-color: var(--light-border);
+}
+
+.light-theme .prompt-textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.dark-theme .prompt-textarea {
+    background: var(--dark-bg-secondary);
+    color: var(--dark-text-primary);
+    border-color: var(--dark-border);
+}
+
+.dark-theme .prompt-textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* ============================================
+   PROMPT FOOTER
+   ============================================ */
+.prompt-footer {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.primary-button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    border-radius: var(--radius-md);
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    background: var(--gradient-primary);
+    min-width: 200px;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: var(--gradient-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+}
+
+.primary-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.primary-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ============================================
+   SPINNER ANIMATION
+   ============================================ */
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+.prompt-display::-webkit-scrollbar,
+.prompt-textarea::-webkit-scrollbar {
+    width: 8px;
+}
+
+.light-theme .prompt-display::-webkit-scrollbar-track,
+.light-theme .prompt-textarea::-webkit-scrollbar-track {
+    background: var(--light-bg-tertiary);
+}
+
+.light-theme .prompt-display::-webkit-scrollbar-thumb,
+.light-theme .prompt-textarea::-webkit-scrollbar-thumb {
+    background: var(--accent-primary);
+    border-radius: 4px;
+}

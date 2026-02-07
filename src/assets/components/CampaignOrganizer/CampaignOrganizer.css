@@ -1,0 +1,953 @@
+/* ==================== CAMPAIGN ORGANIZER STYLES ==================== */
+
+.campaign-organizer {
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==================== BACK BUTTON ==================== */
+.campaign-organizer .back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(30px);
+    transition: all 0.3s ease;
+    margin-bottom: 40px;
+    font-family: 'Inter', sans-serif;
+}
+
+.light-mode .back-button {
+    background: rgba(102, 126, 234, 0.2);
+    border: 2px solid rgba(102, 126, 234, 0.4);
+    color: #1a202c;
+}
+
+.dark-mode .back-button {
+    background: rgba(167, 139, 250, 0.25);
+    border: 2px solid rgba(167, 139, 250, 0.5);
+    color: #f1f5f9;
+}
+
+.campaign-organizer .back-button:hover {
+    transform: translateX(-5px);
+}
+
+/* ==================== HERO SECTION ==================== */
+.organizer-hero {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.organizer-hero .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    backdrop-filter: blur(30px);
+    animation: fadeInDown 0.8s ease;
+}
+
+.light-mode .hero-badge {
+    background: rgba(102, 126, 234, 0.15);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    color: #667eea;
+}
+
+.dark-mode .hero-badge {
+    background: rgba(167, 139, 250, 0.25);
+    border: 1px solid rgba(167, 139, 250, 0.5);
+    color: #a78bfa;
+}
+
+.badge-icon {
+    font-size: 16px;
+}
+
+.organizer-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeInDown 1s ease 0.2s both;
+}
+
+.light-mode .organizer-title {
+    filter: none;
+}
+
+.dark-mode .organizer-title {
+    background: linear-gradient(135deg, #a78bfa 0%, #ec4899 50%, #f472b6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 15px rgba(167, 139, 250, 0.4));
+}
+
+.organizer-subtitle {
+    font-size: clamp(14px, 2vw, 18px);
+    font-weight: 500;
+    opacity: 0.85;
+    animation: fadeInUp 1s ease 0.4s both;
+}
+
+.light-mode .organizer-subtitle {
+    color: #2d3748;
+}
+
+.dark-mode .organizer-subtitle {
+    color: #e2e8f0;
+}
+
+/* ==================== SETUP SECTION ==================== */
+.setup-section {
+    max-width: 1200px;
+    margin: 0 auto 80px;
+}
+
+.setup-container {
+    padding: 40px 50px;
+    border-radius: 32px;
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.light-mode .setup-container {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.dark-mode .setup-container {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.setup-block {
+    margin-bottom: 40px;
+}
+
+.setup-block:last-of-type {
+    margin-bottom: 30px;
+}
+
+.block-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+}
+
+.light-mode .block-title {
+    color: #1a202c;
+}
+
+.dark-mode .block-title {
+    color: #1a202c;
+}
+
+/* Goal Selection Grid */
+.goal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.goal-card {
+    padding: 24px 20px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+}
+
+.light-mode .goal-card {
+    background: rgba(102, 126, 234, 0.08);
+    border-color: rgba(102, 126, 234, 0.2);
+}
+
+.dark-mode .goal-card {
+    background: rgba(102, 126, 234, 0.12);
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
+.goal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+}
+
+.goal-card.active {
+    border-color: #667eea;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.dark-mode .goal-card.active {
+    border-color: #a78bfa;
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.25), rgba(236, 72, 153, 0.25));
+}
+
+.goal-icon {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.goal-card h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.light-mode .goal-card h4 {
+    color: #1a202c;
+}
+
+.dark-mode .goal-card h4 {
+    color: #1a202c;
+}
+
+.goal-card p {
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.light-mode .goal-card p {
+    color: #475569;
+}
+
+.dark-mode .goal-card p {
+    color: #475569;
+}
+
+/* Platform Selection Grid */
+.platform-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.platform-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.light-mode .platform-card {
+    background: rgba(102, 126, 234, 0.08);
+    border-color: rgba(102, 126, 234, 0.2);
+}
+
+.dark-mode .platform-card {
+    background: rgba(102, 126, 234, 0.12);
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
+.platform-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
+}
+
+.platform-card.active {
+    border-color: #667eea;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+}
+
+.dark-mode .platform-card.active {
+    border-color: #a78bfa;
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.25), rgba(236, 72, 153, 0.25));
+}
+
+.platform-card span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.light-mode .platform-card span {
+    color: #1a202c;
+}
+
+.dark-mode .platform-card span {
+    color: #1a202c;
+}
+
+/* Plan Campaign Button */
+.plan-campaign-btn {
+    width: 100%;
+    padding: 18px 36px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 8px 28px rgba(102, 126, 234, 0.4);
+    font-family: 'Orbitron', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.dark-mode .plan-campaign-btn {
+    background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+    box-shadow: 0 15px 50px rgba(167, 139, 250, 0.5);
+}
+
+.plan-campaign-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* ==================== SUGGESTIONS SECTION ==================== */
+.suggestions-section {
+    max-width: 1400px;
+    margin: 0 auto 80px;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+.light-mode .section-title {
+    color: #1a202c;
+}
+
+.dark-mode .section-title {
+    color: #f8fafc;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 15px;
+    opacity: 0.75;
+    margin-bottom: 40px;
+}
+
+.light-mode .section-subtitle {
+    color: #475569;
+}
+
+.dark-mode .section-subtitle {
+    color: #e2e8f0;
+}
+
+.suggestions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.suggestion-card {
+    padding: 30px 25px;
+    border-radius: 24px;
+    backdrop-filter: blur(15px);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.light-mode .suggestion-card {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.dark-mode .suggestion-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(167, 139, 250, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.suggestion-card:hover {
+    transform: translateY(-8px);
+}
+
+.dark-mode .suggestion-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 15px 40px rgba(167, 139, 250, 0.4);
+}
+
+.suggestion-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.platform-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.light-mode .platform-badge {
+    background: rgba(102, 126, 234, 0.15);
+    color: #667eea;
+}
+
+.dark-mode .platform-badge {
+    background: rgba(167, 139, 250, 0.25);
+    color: #a78bfa;
+}
+
+.suggestion-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+}
+
+.light-mode .suggestion-title {
+    color: #1a202c;
+}
+
+.dark-mode .suggestion-title {
+    color: #f8fafc;
+}
+
+.suggestion-caption {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    flex: 1;
+}
+
+.light-mode .suggestion-caption {
+    color: #475569;
+}
+
+.dark-mode .suggestion-caption {
+    color: #cbd5e1;
+}
+
+.drag-to-calendar-btn {
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 2px solid;
+    border-radius: 50px;
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Orbitron', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.light-mode .drag-to-calendar-btn {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.dark-mode .drag-to-calendar-btn {
+    border-color: #a78bfa;
+    color: #a78bfa;
+}
+
+.drag-to-calendar-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.light-mode .drag-to-calendar-btn:hover {
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.dark-mode .drag-to-calendar-btn:hover {
+    background: rgba(167, 139, 250, 0.15);
+}
+
+/* ==================== CALENDAR SECTION ==================== */
+.calendar-section {
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.calendar-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    backdrop-filter: blur(30px);
+}
+
+.light-mode .calendar-controls {
+    background: rgba(102, 126, 234, 0.1);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.dark-mode .calendar-controls {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(167, 139, 250, 0.3);
+}
+
+.month-nav-btn {
+    padding: 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.light-mode .month-nav-btn {
+    color: #667eea;
+}
+
+.dark-mode .month-nav-btn {
+    color: #a78bfa;
+}
+
+.month-nav-btn:hover {
+    background: rgba(102, 126, 234, 0.2);
+    transform: scale(1.1);
+}
+
+.current-month {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    min-width: 200px;
+    text-align: center;
+}
+
+.light-mode .current-month {
+    color: #1a202c;
+}
+
+.dark-mode .current-month {
+    color: #f8fafc;
+}
+
+/* Status Legend */
+.status-legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.light-mode .legend-item {
+    color: #475569;
+}
+
+.dark-mode .legend-item {
+    color: #cbd5e1;
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.legend-dot.status-planned {
+    background: #3b82f6;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.legend-dot.status-in-progress {
+    background: #f97316;
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
+}
+
+.legend-dot.status-completed {
+    background: #10b981;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+/* Calendar Container */
+.calendar-container {
+    padding: 30px;
+    border-radius: 28px;
+    backdrop-filter: blur(30px);
+}
+
+.light-mode .calendar-container {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.dark-mode .calendar-container {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(167, 139, 250, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.weekday-label {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px;
+}
+
+.light-mode .weekday-label {
+    color: #667eea;
+}
+
+.dark-mode .weekday-label {
+    color: #a78bfa;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    padding: 10px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    min-height: 80px;
+}
+
+.light-mode .calendar-day {
+    background: rgba(102, 126, 234, 0.05);
+    border: 2px solid rgba(102, 126, 234, 0.1);
+}
+
+.dark-mode .calendar-day {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(167, 139, 250, 0.2);
+}
+
+.calendar-day.empty {
+    cursor: default;
+    opacity: 0.3;
+}
+
+.calendar-day:not(.empty):hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+}
+
+.light-mode .calendar-day:not(.empty):hover {
+    background: rgba(102, 126, 234, 0.15);
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
+.dark-mode .calendar-day:not(.empty):hover {
+    background: rgba(167, 139, 250, 0.15);
+    border-color: rgba(167, 139, 250, 0.4);
+}
+
+.calendar-day.today {
+    border-color: #667eea;
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+}
+
+.dark-mode .calendar-day.today {
+    border-color: #a78bfa;
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.5);
+}
+
+.calendar-day.selected {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: transparent;
+    box-shadow: 0 8px 28px rgba(102, 126, 234, 0.5);
+}
+
+.dark-mode .calendar-day.selected {
+    background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+}
+
+.calendar-day.selected .day-number {
+    color: white !important;
+    font-weight: 700;
+}
+
+.day-number {
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 6px;
+}
+
+.light-mode .day-number {
+    color: #1a202c;
+}
+
+.dark-mode .day-number {
+    color: #f8fafc;
+}
+
+.day-campaigns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    margin-top: auto;
+}
+
+.campaign-indicator {
+    padding: 4px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.campaign-indicator.status-planned {
+    background: #3b82f6;
+    color: white;
+}
+
+.campaign-indicator.status-in-progress {
+    background: #f97316;
+    color: white;
+}
+
+.campaign-indicator.status-completed {
+    background: #10b981;
+    color: white;
+}
+
+.selected-date-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 14px 24px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.light-mode .selected-date-info {
+    background: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+}
+
+.dark-mode .selected-date-info {
+    background: rgba(167, 139, 250, 0.2);
+    color: #a78bfa;
+}
+
+/* ==================== EXPORT SECTION ==================== */
+.export-section {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.export-pdf-btn {
+    padding: 18px 48px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 8px 28px rgba(102, 126, 234, 0.4);
+    font-family: 'Orbitron', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dark-mode .export-pdf-btn {
+    background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+    box-shadow: 0 15px 50px rgba(167, 139, 250, 0.5);
+}
+
+.export-pdf-btn:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.05);
+}
+
+.export-pdf-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Spinner Animation */
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+    .suggestions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .platform-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .campaign-organizer {
+        padding: 30px 15px 60px;
+    }
+    
+    .setup-container {
+        padding: 30px 24px;
+    }
+    
+    .goal-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .platform-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .suggestions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .calendar-header {
+        flex-direction: column;
+    }
+    
+    .calendar-container {
+        padding: 20px 15px;
+    }
+    
+    .calendar-day {
+        min-height: 60px;
+        padding: 6px;
+    }
+    
+    .day-number {
+        font-size: 12px;
+    }
+    
+    .status-legend {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .organizer-title {
+        font-size: 32px;
+        letter-spacing: 2px;
+    }
+    
+    .calendar-grid {
+        gap: 4px;
+    }
+    
+    .calendar-day {
+        min-height: 50px;
+        padding: 4px;
+    }
+    
+    .weekday-label {
+        font-size: 10px;
+        padding: 6px;
+    }
+}
